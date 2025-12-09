@@ -96,26 +96,27 @@ export default function Admin() {
 
         // 1. HEADER (Professional)
         const pageWidth = doc.internal.pageSize.width;
+        // 1. Header (Institute Info)
+        doc.setFont("times", "bold");
         doc.setFontSize(22);
-        doc.setFont("helvetica", "bold");
-        doc.text(settings.institute, pageWidth / 2, 20, { align: 'center' });
+        doc.text(settings.institute || "My Institute", 105, 20, { align: "center" });
 
         doc.setFontSize(12);
-        doc.setFont("helvetica", "normal");
-        doc.text(settings.address, pageWidth / 2, 28, { align: 'center' });
+        doc.setFont("times", "normal");
+        doc.text(settings.address || "123 Main Street, City", 105, 28, { align: "center" });
 
         doc.setLineWidth(0.5);
-        doc.line(20, 32, pageWidth - 20, 32);
+        doc.line(10, 35, 200, 35); // Horizontal Line
 
-        // 2. SUB-HEADER
-        doc.setFontSize(16);
-        doc.setFont("helvetica", "bold");
-        doc.text("Attendance Sheet", pageWidth / 2, 45, { align: 'center' });
+        // 2. Sub-Header (Report Details)
+        doc.setFont("times", "bold");
+        doc.setFontSize(14);
+        doc.text("Attendance Sheet", 14, 45);
 
         doc.setFontSize(10);
-        doc.setFont("helvetica", "normal");
-        doc.text(`Period: ${dateRange.start} to ${dateRange.end}`, 20, 55);
-        doc.text(`Generated: ${new Date().toLocaleString()}`, pageWidth - 20, 55, { align: 'right' });
+        doc.setFont("times", "normal");
+        doc.text(`Period: ${dateRange.start} to ${dateRange.end}`, 14, 52);
+        doc.text(`Generated: ${new Date().toLocaleString()}`, 14, 58);
 
         // 3. GENERATE TABLE DATA (Logic: Expand Dates x Users)
         const allLogs = await window.api.getAttendanceLogs({ startDate: dateRange.start, endDate: dateRange.end });
@@ -200,10 +201,10 @@ export default function Admin() {
             head: [['Date', 'Name', 'Designation', 'Signature', 'Status']],
             body: tableRows,
             theme: 'grid',
-            headStyles: { fillColor: [40, 40, 40], textColor: 255 },
-            styles: { valign: 'middle', halign: 'center', minCellHeight: 15, fontSize: 8 }, // Smaller font for long dates
+            headStyles: { fillColor: [40, 40, 40], textColor: 255, font: 'times', fontStyle: 'bold' },
+            styles: { valign: 'middle', halign: 'center', minCellHeight: 15, fontSize: 10, font: 'times' }, // Smaller font for long dates
             columnStyles: {
-                0: { cellWidth: 60 }, // Wider Date Column
+                0: { cellWidth: 70 }, // Wider Date Column
                 3: { cellWidth: 30 }  // Signature Column
             },
             didDrawCell: (data) => {
