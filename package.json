@@ -1,11 +1,17 @@
 {
-  "name": "project-unity-attendance",
+  "name": "bioentry-pro",
   "productName": "BioEntry Pro",
-  "version": "1.0.0",
+  "version": "6.0.0",
+  "description": "Enterprise Biometric Attendance Management System with Universal macOS & AI Acceleration",
+  "author": "Md. Rofaz Hasan Rafiu",
   "main": "electron/main.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build && electron-builder",
+    "build:mac": "vite build && electron-builder --mac",
+    "build:mac-universal": "vite build && electron-builder --mac --universal",
+    "build:mac-arm64": "vite build && electron-builder --mac --arm64",
+    "build:mac-x64": "vite build && electron-builder --mac --x64",
     "preview": "vite preview",
     "electron:start": "electron ."
   },
@@ -45,11 +51,29 @@
     "mac": {
       "category": "public.app-category.business",
       "target": [
-        "dmg"
+        {
+          "target": "dmg",
+          "arch": [
+            "universal",
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "universal",
+            "arm64",
+            "x64"
+          ]
+        }
       ],
       "extendInfo": {
-        "NSCameraUsageDescription": "This app requires camera access to scan faces for attendance."
-      }
+        "NSCameraUsageDescription": "BioEntry Pro requires camera access to scan faces for biometric attendance verification.",
+        "NSMicrophoneUsageDescription": "BioEntry Pro requires microphone permission if applicable."
+      },
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
     },
     "win": {
       "target": [

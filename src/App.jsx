@@ -23,7 +23,7 @@ function App() {
                         </div>
                         <div className="hidden lg:block">
                             <h1 className="font-bold text-xl tracking-tight">BioEntry</h1>
-                            <p className="text-xs text-gray-500 font-mono">PRO V5.0</p>
+                            <p className="text-xs text-cyan-400 font-mono">PRO V6.0</p>
                         </div>
                     </div>
 

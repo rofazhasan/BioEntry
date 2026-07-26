@@ -6,18 +6,24 @@ contextBridge.exposeInMainWorld('api', {
     updateUser: (data) => ipcRenderer.invoke('db:update-user', data),
     getUsersForMatching: () => ipcRenderer.invoke('db:get-users-for-matching'),
 
-    // Audio/Settings
+    // Settings
     getSettings: () => ipcRenderer.invoke('db:get-settings'),
     saveSettings: (data) => ipcRenderer.invoke('db:save-settings', data),
 
-    // Attendance
+    // Attendance & Manual Logging
     logAttendance: (data) => ipcRenderer.invoke('db:log-attendance', data),
+    manualLog: (data) => ipcRenderer.invoke('db:manual-log', data),
 
-    // Admin
+    // Admin & Storage Management
     getUsersList: () => ipcRenderer.invoke('db:get-users-list'),
     deleteUser: (id) => ipcRenderer.invoke('db:delete-user', id),
-    getAttendanceLogs: (date) => ipcRenderer.invoke('db:get-attendance', date),
+    getAttendanceLogs: (dateRange) => ipcRenderer.invoke('db:get-attendance', dateRange),
+    backupDB: () => ipcRenderer.invoke('db:backup'),
+    restoreDB: (jsonStr) => ipcRenderer.invoke('db:restore', jsonStr),
+    clearAllData: () => ipcRenderer.invoke('db:clear-all'),
 
-    // System
+    // System Info
+    getSystemInfo: () => ipcRenderer.invoke('system:get-info'),
     platform: process.platform
 });
+

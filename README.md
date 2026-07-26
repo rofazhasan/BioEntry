@@ -1,73 +1,84 @@
-# BioEntry Pro v6.0 (Enterprise Edition)
+# BioEntry Pro v6.0 (Enterprise Universal Edition)
 
-**BioEntry Pro** is a state-of-the-art, cross-platform Attendance Management System built with Electron, React, and TensorFlow.js. It features "Sci-Fi" aesthetics, advanced biometric verification (face mesh, iris tracking), and deep analytics.
+**BioEntry Pro** is a state-of-the-art, cross-platform Attendance Management System built with Electron, React, and TensorFlow.js (`@vladmandic/human`). It features "Sci-Fi" aesthetics, adaptive AI hardware acceleration (WebGL $\rightarrow$ WASM $\rightarrow$ CPU), multi-camera switching, universal macOS architecture binaries (Apple Silicon M1/M2/M3/M4 & Intel x64), Excel/PDF reporting, and data backup/restore capabilities.
 
-![BioEntry Pro](https://via.placeholder.com/800x400?text=BioEntry+Pro+Dashboard)
+---
 
 ## 🚀 Features
 
-### 1. Advanced Biometrics (Privacy-First)
-*   **Face Mesh Technology**: Uses `@vladmandic/human` for real-time 468-point face mesh analysis.
-*   **Liveness Checks**: Analyzes blink rate, nose depth, and face symmetry to prevent spoofing.
-*   **Client-Side AI**: All processing happens locally on the GPU. No data is sent to the cloud.
+### 1. Universal macOS & Adaptive AI Engine
+* **Universal macOS Compatibility**: Native support for **all** Apple Silicon MacBooks (M1/M2/M3/M4) and Intel x64 Macs across all macOS versions.
+* **Multi-Backend AI Acceleration (`humanEngine`)**: Automatically selects best hardware backend: `WebGL (GPU)` $\rightarrow$ `WASM (CPU Accelerated)` $\rightarrow$ `CPU (Standard Fallback)`.
+* **Multi-Camera Device Selector**: Switch seamlessly between built-in FaceTime HD camera, external USB webcams, or iPhone Continuity Camera on Mac.
 
-### 2. Analytics Engine (Deep Insights)
-*   **Real-time Dashboard**: Track Present/Absent counts instantly.
-*   **Peak Arrival Analysis**: Visual line charts identifying busy entry hours.
-*   **Late Tracker**: Automatically flags frequent latecomers (>9:30 AM).
-*   **Department Disaggregation**: Breakdown of attendance by role/designation.
+### 2. Biometric Verification & HUD
+* **Face Mesh & Iris Tracking**: 468-point facial landmark mesh analysis for precision matching.
+* **Liveness & Anti-Spoofing Check**: Real-time eye distance, nose depth, and face symmetry analysis.
+* **Web Audio Sound Feedback**: Audio chime confirmation upon successful attendance verification.
+* **Quick Manual Check-in**: Admin override popup for manual employee check-in.
 
-### 3. Professional Reporting
-*   **PDF Export**: Generate official attendance sheets with:
-    *   Institute Name & Address Header.
-    *   Precise Timestamps (e.g., `25,Dec,2025(Mon Time:8:30 AM)`).
-    *   **Digital Signatures**: Embedded authentic signatures in the report.
+### 3. Reporting & Enterprise Analytics
+* **Excel (.xlsx) & PDF Export**: Export attendance logs with institute header, timestamps, and digital signatures.
+* **Deep Analytics**: Track daily check-in trends, peak arrival hours, late arrival flags (>9:30 AM), and role distribution.
 
-### 4. Admin Administration
-*   **User Management**: Register, specific edit, and manage profiles.
-*   **Security**: modify user data like photo, signature and basic info.
-*   **Settings**: Configure Institute details directly from the dashboard.
+### 4. Admin & Data Management
+* **Instant Search**: Search employee table by name or designation.
+* **Backup & Restore**: Download complete database backup as JSON and restore seamlessly.
+* **Database Management**: Edit user profiles, rescan face vectors, update signatures, or clear database with safety confirmation.
+
+---
 
 ## 🛠 Tech Stack
 
-*   **Core**: [Electron](https://www.electronjs.org/) (Cross-platform Desktop App)
-*   **Frontend**: [React](https://react.dev/) + [Vite](https://vitejs.dev/)
-*   **Styling**: [TailwindCSS](https://tailwindcss.com/) (Glassmorphism UI)
-*   **AI/ML**: [Human.js](https://github.com/vladmandic/human) (TensorFlow.js)
-*   **Database**: JSON (Local Embedded Safe Storage)
-*   **Charts**: Chart.js & React-Chartjs-2
+* **Core**: [Electron](https://www.electronjs.org/) (Cross-platform Desktop App)
+* **Frontend**: [React](https://react.dev/) + [Vite](https://vitejs.dev/)
+* **Styling**: [TailwindCSS](https://tailwindcss.com/) (Glassmorphism Dark Theme)
+* **AI Engine**: [Human.js](https://github.com/vladmandic/human) (TensorFlow.js)
+* **Database**: JSON (Local Embedded Safe Storage)
+* **Export Utilities**: jsPDF, AutoTable, XLSX
 
-## 📦 Installation & Setup
+---
 
-### Prerequisites
-*   Node.js (v18 or higher)
-*   npm or yarn
-
-### Build from Source
+## 📦 Building macOS Installers
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/rofazhasan/BioEntry-Pro.git
-cd BioEntry-Pro
+# Clone the repository
+git clone https://github.com/rofazhasan/BioEntry.git
+cd BioEntry
 
-# 2. Install Dependencies
+# Install Dependencies
 npm install
 
-# 3. Run in Development Mode
+# Run in Development Mode
 npm run dev
 # (In a separate terminal)
 npm run electron:start
 
-# 4. Build for Production (Mac/Windows)
-npm run build
+# Build Universal macOS Installer (M1/M2/M3/M4 + Intel)
+npm run build:mac-universal
+
+# Build Apple Silicon M-Series Installer
+npm run build:mac-arm64
+
+# Build Intel x64 Mac Installer
+npm run build:mac-x64
 ```
+
+Generated `.dmg` installers will be located in the `dist_app/` folder:
+- `BioEntry Pro-6.0.0-universal.dmg` (Universal Mac Installer for all MacBooks)
+- `BioEntry Pro-6.0.0-arm64.dmg` (Apple Silicon M1/M2/M3/M4)
+- `BioEntry Pro-6.0.0.dmg` (Intel x64)
+
+---
 
 ## 👨‍💻 Developer
 
 **Md. Rofaz Hasan Rafiu**
-*   Full Stack Developer & AI Engineer
-*   [LinkedIn](https://www.linkedin.com/in/md-rofaz-hasan-rafiu)
-*   [GitHub](https://github.com/rofazhasan)
+* Full Stack Developer & AI Engineer
+* [LinkedIn](https://www.linkedin.com/in/md-rofaz-hasan-rafiu)
+* [GitHub](https://github.com/rofazhasan)
+
+---
 
 ## 📄 License
-Copyright © 2025 BioEntry Systems. All Rights Reserved.
+Copyright © 2024-2026 BioEntry Systems. All Rights Reserved.
